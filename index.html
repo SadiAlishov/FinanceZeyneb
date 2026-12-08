@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="az" data-theme="obsidian" data-animations="on">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#07080a">
+  <meta name="description" content="Zeynəb Finance — Ultra Premium Şəxsi Maliyyə İdarəetmə Platforması">
+  <title>Zeynəb Finance — Ultra Premium Edition</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <!-- Storage Fallback Warning Banner -->
+  <div id="storage-warning" class="storage-warning hidden" role="alert" aria-live="assertive">
+    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+      <line x1="12" y1="9" x2="12" y2="13"/>
+      <line x1="12" y1="17" x2="12.01" y2="17"/>
+    </svg>
+    <span id="storage-warning-text">Brauzer yaddaşı (LocalStorage) əlçatan deyil. Məlumatlar müvəqqəti olaraq sessiya ərzində saxlanılır.</span>
+    <button type="button" id="close-storage-warning" class="icon-btn-sm" aria-label="Xəbərdarlığı bağla">
+      <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- =========================================================
+       LOGIN SCREEN
+       ========================================================= -->
+  <main id="login-screen" class="login-screen" aria-label="Giriş ekranı">
+    <div class="login-ambient" aria-hidden="true">
+      <span class="ambient-orb orb-1"></span>
+      <span class="ambient-orb orb-2"></span>
+      <span class="ambient-orb orb-3"></span>
+    </div>
+
+    <section class="login-card" id="login-card" aria-labelledby="login-heading">
+      <div class="login-top-bar">
+        <div class="brand-lockup">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <rect width="40" height="40" rx="12" class="logo-bg"/>
+              <path d="M12 13H28L13.5 27H28" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="28" cy="13" r="2.2" class="logo-dot"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Zeynəb Finance</span>
+            <span class="brand-tag">ULTRA PREMIUM</span>
+          </div>
+        </div>
+        <button type="button" id="login-theme-btn" class="icon-btn" aria-label="Temanı dəyiş" title="Temanı dəyiş">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="login-profile-badge">
+        <div class="login-avatar" aria-hidden="true">
+          <span>Z</span>
+        </div>
+        <h1 id="login-heading" class="login-title">Xoş gəlmisiniz, Zeynəb</h1>
+        <p class="login-subtitle">Şəxsi maliyyə panelinizə daxil olmaq üçün məlumatları təsdiqləyin</p>
+      </div>
+
+      <form id="login-form" class="login-form" novalidate>
+        <div class="form-group">
+          <label for="login-username" class="form-label">İstifadəçi adı</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+              <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <input
+              type="text"
+              id="login-username"
+              name="username"
+              class="form-input has-icon"
+              placeholder="Zeynəb"
+              autocomplete="username"
+              required
+              aria-describedby="login-error"
+            >
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="login-password" class="form-label">Giriş kodu</label>
+          <div class="input-wrapper">
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+              <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            <input
+              type="password"
+              id="login-password"
+              name="password"
+              class="form-input has-icon has-action"
+              placeholder="••••"
+              inputmode="numeric"
+              autocomplete="current-password"
+              required
+              aria-describedby="login-error"
+            >
+            <button
+              type="button"
+              id="toggle-password"
+              class="input-action-btn"
+              aria-label="Şifrəni göstər"
+              aria-pressed="false"
+            >
+              <svg class="icon eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg class="icon eye-closed hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="login-error" class="login-error hidden" role="alert" aria-live="assertive">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <line x1="12" y1="8" x2="12" y2="12"/>
+            <line x1="12" y1="16" x2="12.01" y2="16"/>
+          </svg>
+          <span id="login-error-text">İstifadəçi adı və ya giriş kodu yanlışdır.</span>
+        </div>
+
+        <button type="submit" id="login-submit" class="btn btn-primary btn-block login-submit-btn">
+          <span>Daxil ol</span>
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"/>
+            <polyline points="12 5 19 12 12 19"/>
+          </svg>
+        </button>
+      </form>
+
+      <p class="login-footnote">Yerli brauzer sessiyası · Məlumatlar cihazınızda saxlanılır</p>
+
+      <!-- Login Success Overlay -->
+      <div id="login-success" class="login-success hidden" aria-live="polite">
+        <div class="success-check-ring">
+          <svg class="success-check-svg" viewBox="0 0 52 52" aria-hidden="true">
+            <circle class="success-circle" cx="26" cy="26" r="23" fill="none" stroke-width="3"/>
+            <path class="success-tick" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M15 27l7 7 15-16"/>
+          </svg>
+        </div>
+        <p class="success-title">Giriş təsdiqləndi</p>
+        <p class="success-subtitle">Panel hazırlanır...</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       MAIN APPLICATION SHELL
+       ========================================================= -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Əsas naviqasiya">
+      <div class="sidebar-header">
+        <div class="brand-lockup">
+          <div class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <rect width="40" height="40" rx="12" class="logo-bg"/>
+              <path d="M12 13H28L13.5 27H28" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="28" cy="13" r="2.2" class="logo-dot"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">Zeynəb Finance</span>
+            <span class="brand-tag">ULTRA PREMIUM</span>
+          </div>
+        </div>
+        <button type="button" id="sidebar-close-btn" class="icon-btn mobile-only" aria-label="Menyunu bağla">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Bölmələr">
+        <button type="button" class="nav-item active" data-view="dashboard" aria-current="page">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+            <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+          <span>İcmal</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="transactions">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <polyline points="17 1 21 5 17 9"/>
+            <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+            <polyline points="7 23 3 19 7 15"/>
+            <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+          </svg>
+          <span>Əməliyyatlar</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="budgets">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>
+            <path d="M22 12A10 10 0 0 0 12 2v10z"/>
+          </svg>
+          <span>Büdcələr</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="goals">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/>
+            <circle cx="12" cy="12" r="6"/>
+            <circle cx="12" cy="12" r="2"/>
+          </svg>
+          <span>Məqsədlər</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="analytics">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10"/>
+            <line x1="12" y1="20" x2="12" y2="4"/>
+            <line x1="6" y1="20" x2="6" y2="14"/>
+          </svg>
+          <span>Analitika</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="settings">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+          <span>Tənzimləmələr</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="profile-mini">
+          <div class="profile-avatar" aria-hidden="true">Z</div>
+          <div class="profile-meta">
+            <span class="profile-name">Zeynəb</span>
+            <span class="profile-role">Şəxsi Hesab</span>
+          </div>
+          <button type="button" id="sidebar-logout-btn" class="icon-btn" aria-label="Hesabdan çıx" title="Hesabdan çıx">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+              <polyline points="16 17 21 12 16 7"/>
+              <line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <div class="app-main">
+      <!-- Top Header -->
+      <header class="app-header">
+        <div class="header-left">
+          <button type="button" id="mobile-menu-btn" class="icon-btn mobile-only" aria-label="Menyunu aç" aria-controls="sidebar" aria-expanded="false">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <line x1="3" y1="12" x2="21" y2="12"/>
+              <line x1="3" y1="18" x2="21" y2="18"/>
+            </svg>
+          </button>
+          <div class="header-title-wrap">
+            <h1 id="page-title" class="page-title">İcmal</h1>
+            <p id="page-subtitle" class="page-subtitle">Şəxsi maliyyə vəziyyətinizin ümumi görünüşü</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <button type="button" id="header-add-tx-btn" class="btn btn-primary btn-sm">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            <span class="btn-label-desktop">Yeni əməliyyat</span>
+          </button>
+
+          <div class="theme-quick-wrap">
+            <button type="button" id="header-theme-btn" class="icon-btn" aria-label="Sürətli tema seçimi" aria-haspopup="true" aria-expanded="false" title="Tema seçimi">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none" opacity="0.35"/>
+              </svg>
+            </button>
+            <div id="theme-quick-menu" class="theme-quick-menu hidden" role="menu" aria-label="Temalar"></div>
+          </div>
+
+          <button type="button" id="header-profile-btn" class="header-avatar-btn" aria-label="Profil və tənzimləmələr" title="Zeynəb — Tənzimləmələr">
+            <span>Z</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Views Container -->
+      <main class="content-area" id="content-area">
+        <!-- ==================== VIEW: DASHBOARD ==================== -->
+        <section id="view-dashboard" class="view active" aria-labelledby="page-title">
+          <!-- KPI Grid -->
+          <div class="kpi-grid">
+            <article class="kpi-card kpi-card-featured stagger-item">
+              <div class="kpi-header">
+                <span class="kpi-label">Ümumi balans</span>
+                <span class="kpi-icon kpi-icon-accent" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="5" width="20" height="14" rx="3"/>
+                    <line x1="2" y1="10" x2="22" y2="10"/>
+                  </svg>
+                </span>
+              </div>
+              <p class="kpi-value" id="kpi-total-balance">0,00 ₼</p>
+              <span class="kpi-meta" id="kpi-balance-meta">Bütün əməliyyatlar üzrə xalis balans</span>
+            </article>
+
+            <article class="kpi-card stagger-item">
+              <div class="kpi-header">
+                <span class="kpi-label">Ümumi gəlir</span>
+                <span class="kpi-icon kpi-icon-income" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/>
+                    <polyline points="17 6 23 6 23 12"/>
+                  </svg>
+                </span>
+              </div>
+              <p class="kpi-value text-income" id="kpi-total-income">0,00 ₼</p>
+              <span class="kpi-meta" id="kpi-income-count">0 gəlir əməliyyatı</span>
+            </article>
+
+            <article class="kpi-card stagger-item">
+              <div class="kpi-header">
+                <span class="kpi-label">Ümumi xərc</span>
+                <span class="kpi-icon kpi-icon-expense" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/>
+                    <polyline points="17 18 23 18 23 12"/>
+                  </svg>
+                </span>
+              </div>
+              <p class="kpi-value text-expense" id="kpi-total-expense">0,00 ₼</p>
+              <span class="kpi-meta" id="kpi-expense-count">0 xərc əməliyyatı</span>
+            </article>
+
+            <article class="kpi-card stagger-item">
+              <div class="kpi-header">
+                <span class="kpi-label">Bu ay gəlir</span>
+                <span class="kpi-icon kpi-icon-income" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="19" x2="12" y2="5"/>
+                    <polyline points="5 12 12 5 19 12"/>
+                  </svg>
+                </span>
+              </div>
+              <p class="kpi-value" id="kpi-month-income">0,00 ₼</p>
+              <span class="kpi-meta" id="kpi-month-label-1">Cari ay</span>
+            </article>
+
+            <article class="kpi-card stagger-item">
+              <div class="kpi-header">
+                <span class="kpi-label">Bu ay xərc</span>
+                <span class="kpi-icon kpi-icon-expense" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"/>
+                    <polyline points="19 12 12 19 5 12"/>
+                  </svg>
+                </span>
+              </div>
+              <p class="kpi-value" id="kpi-month-expense">0,00 ₼</p>
+              <span class="kpi-meta" id="kpi-month-label-2">Cari ay</span>
+            </article>
+
+            <article class="kpi-card stagger-item">
+              <div class="kpi-header">
+                <span class="kpi-label">Yığım faizi</span>
+                <span class="kpi-icon kpi-icon-accent" aria-hidden="true">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                  </svg>
+                </span>
+              </div>
+              <p class="kpi-value" id="kpi-savings-rate">0%</p>
+              <span class="kpi-meta" id="kpi-savings-meta">Cari ay üzrə yığım nisbəti</span>
+            </article>
+          </div>
+
+          <!-- Dashboard Charts & Breakdown -->
+          <div class="dashboard-grid">
+            <article class="card card-chart stagger-item">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Gəlir və Xərc Dinamikası</h2>
+                  <p class="card-subtitle">Son 6 ay üzrə aylıq müqayisə</p>
+                </div>
+                <div class="chart-legend-inline">
+                  <span class="legend-dot legend-income">Gəlir</span>
+                  <span class="legend-dot legend-expense">Xərc</span>
+                </div>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="dashboard-cashflow-chart" aria-label="Gəlir və xərc qrafiki" role="img"></canvas>
+                <div id="dashboard-chart-tooltip" class="chart-tooltip hidden" aria-hidden="true"></div>
+              </div>
+            </article>
+
+            <article class="card stagger-item">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Büdcə bölgüsü</h2>
+                  <p class="card-subtitle">Cari ayın kateqoriya limitləri</p>
+                </div>
+                <button type="button" class="link-btn" data-nav-jump="budgets">Hamısı</button>
+              </div>
+              <div id="dashboard-budgets-list" class="mini-progress-list"></div>
+            </article>
+          </div>
+
+          <!-- Dashboard Bottom Row: Recent Transactions + Goals -->
+          <div class="dashboard-grid">
+            <article class="card stagger-item">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Son əməliyyatlar</h2>
+                  <p class="card-subtitle">Ən son qeydə alınan maliyyə hərəkətləri</p>
+                </div>
+                <button type="button" class="link-btn" data-nav-jump="transactions">Bütün siyahı</button>
+              </div>
+              <div id="dashboard-recent-list" class="recent-tx-list"></div>
+            </article>
+
+            <article class="card stagger-item">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Maliyyə məqsədləri</h2>
+                  <p class="card-subtitle">Yığım hədəflərinizin irəliləyişi</p>
+                </div>
+                <button type="button" class="link-btn" data-nav-jump="goals">İdarə et</button>
+              </div>
+              <div id="dashboard-goals-list" class="mini-progress-list"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: TRANSACTIONS ==================== -->
+        <section id="view-transactions" class="view" aria-label="Əməliyyatlar">
+          <div class="section-toolbar">
+            <div class="toolbar-search">
+              <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input type="search" id="tx-search" class="form-input has-icon" placeholder="Əməliyyat, kateqoriya və ya qeyd axtar..." aria-label="Əməliyyat axtar">
+            </div>
+
+            <div class="toolbar-filters">
+              <select id="tx-filter-type" class="form-select" aria-label="Növə görə filtr">
+                <option value="all">Bütün növlər</option>
+                <option value="income">Yalnız gəlir</option>
+                <option value="expense">Yalnız xərc</option>
+              </select>
+
+              <select id="tx-filter-category" class="form-select" aria-label="Kateqoriyaya görə filtr">
+                <option value="all">Bütün kateqoriyalar</option>
+              </select>
+
+              <select id="tx-sort" class="form-select" aria-label="Sıralama">
+                <option value="date-desc">Tarix: Yeni → Köhnə</option>
+                <option value="date-asc">Tarix: Köhnə → Yeni</option>
+                <option value="amount-desc">Məbləğ: Yüksək → Aşağı</option>
+                <option value="amount-asc">Məbləğ: Aşağı → Yüksək</option>
+              </select>
+            </div>
+
+            <div class="toolbar-actions">
+              <button type="button" id="tx-export-csv-btn" class="btn btn-secondary">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span>CSV İxrac</span>
+              </button>
+              <button type="button" id="tx-add-btn" class="btn btn-primary">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                <span>Yeni əməliyyat</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="summary-strip" id="tx-summary-strip">
+            <div class="summary-pill">
+              <span class="summary-pill-label">Tapılan</span>
+              <strong id="tx-filtered-count">0</strong>
+            </div>
+            <div class="summary-pill">
+              <span class="summary-pill-label">Gəlir</span>
+              <strong class="text-income" id="tx-filtered-income">0,00 ₼</strong>
+            </div>
+            <div class="summary-pill">
+              <span class="summary-pill-label">Xərc</span>
+              <strong class="text-expense" id="tx-filtered-expense">0,00 ₼</strong>
+            </div>
+            <div class="summary-pill">
+              <span class="summary-pill-label">Xalis fərq</span>
+              <strong id="tx-filtered-net">0,00 ₼</strong>
+            </div>
+          </div>
+
+          <article class="card table-card">
+            <div class="table-responsive">
+              <table class="data-table" aria-label="Əməliyyatlar cədvəli">
+                <thead>
+                  <tr>
+                    <th scope="col">Tarix</th>
+                    <th scope="col">Əməliyyat</th>
+                    <th scope="col">Kateqoriya</th>
+                    <th scope="col">Növ</th>
+                    <th scope="col" class="text-right">Məbləğ</th>
+                    <th scope="col" class="text-right">İdarəetmə</th>
+                  </tr>
+                </thead>
+                <tbody id="tx-table-body"></tbody>
+              </table>
+            </div>
+            <div id="tx-empty-state" class="empty-state hidden">
+              <p class="empty-title">Əməliyyat tapılmadı</p>
+              <p class="empty-subtitle">Axtarış şərtlərini dəyişin və ya yeni əməliyyat əlavə edin.</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- ==================== VIEW: BUDGETS ==================== -->
+        <section id="view-budgets" class="view" aria-label="Büdcələr">
+          <div class="section-header-row">
+            <div>
+              <h2 class="section-heading">Aylıq büdcə limitləri</h2>
+              <p class="section-subtext" id="budgets-month-caption">Cari ay üzrə kateqoriya limitləri və real xərclər</p>
+            </div>
+            <button type="button" id="budget-add-btn" class="btn btn-primary">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              <span>Büdcə əlavə et</span>
+            </button>
+          </div>
+
+          <div class="summary-strip">
+            <div class="summary-pill">
+              <span class="summary-pill-label">Ümumi limit</span>
+              <strong id="budget-total-limit">0,00 ₼</strong>
+            </div>
+            <div class="summary-pill">
+              <span class="summary-pill-label">Xərclənmiş</span>
+              <strong class="text-expense" id="budget-total-spent">0,00 ₼</strong>
+            </div>
+            <div class="summary-pill">
+              <span class="summary-pill-label">Qalan büdcə</span>
+              <strong class="text-income" id="budget-total-remaining">0,00 ₼</strong>
+            </div>
+            <div class="summary-pill">
+              <span class="summary-pill-label">Ümumi istifadə</span>
+              <strong id="budget-total-percent">0%</strong>
+            </div>
+          </div>
+
+          <div id="budgets-grid" class="cards-grid"></div>
+          <div id="budgets-empty-state" class="card empty-state hidden">
+            <p class="empty-title">Hələ büdcə limiti təyin edilməyib</p>
+            <p class="empty-subtitle">Xərclərinizə nəzarət etmək üçün kateqoriyalar üzrə aylıq limitlər yaradın.</p>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: GOALS ==================== -->
+        <section id="view-goals" class="view" aria-label="Maliyyə məqsədləri">
+          <div class="section-header-row">
+            <div>
+              <h2 class="section-heading">Maliyyə məqsədləri</h2>
+              <p class="section-subtext">Yığım hədəflərinizi izləyin və mərhələli şəkildə artırın</p>
+            </div>
+            <button type="button" id="goal-add-btn" class="btn btn-primary">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"/>
+                <line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              <span>Yeni məqsəd</span>
+            </button>
+          </div>
+
+          <div class="summary-strip">
+            <div class="summary-pill">
+              <span class="summary-pill-label">Aktiv məqsədlər</span>
+              <strong id="goals-count">0</strong>
+            </div>
+            <div class="summary-pill">
+              <span class="summary-pill-label">Ümumi hədəf</span>
+              <strong id="goals-total-target">0,00 ₼</strong>
+            </div>
+            <div class="summary-pill">
+              <span class="summary-pill-label">Yığılmış məbləğ</span>
+              <strong class="text-income" id="goals-total-saved">0,00 ₼</strong>
+            </div>
+            <div class="summary-pill">
+              <span class="summary-pill-label">Ümumi tamamlanma</span>
+              <strong id="goals-overall-percent">0%</strong>
+            </div>
+          </div>
+
+          <div id="goals-grid" class="cards-grid"></div>
+          <div id="goals-empty-state" class="card empty-state hidden">
+            <p class="empty-title">Maliyyə məqsədiniz yoxdur</p>
+            <p class="empty-subtitle">Yeni telefon, noutbuk, səyahət və ya şəxsi yığım üçün ilk hədəfinizi yaradın.</p>
+          </div>
+        </section>
+
+        <!-- ==================== VIEW: ANALYTICS ==================== -->
+        <section id="view-analytics" class="view" aria-label="Analitika">
+          <div class="section-header-row">
+            <div>
+              <h2 class="section-heading">Maliyyə analitikası</h2>
+              <p class="section-subtext">Real əməliyyatlara əsaslanan aylıq müqayisə və xərc strukturu</p>
+            </div>
+            <div class="analytics-controls">
+              <select id="analytics-month-select" class="form-select" aria-label="Analitika ayı seçin"></select>
+              <button type="button" id="analytics-export-csv-btn" class="btn btn-secondary">
+                <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+                <span>CSV Hesabat</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="kpi-grid analytics-kpi-grid">
+            <article class="kpi-card">
+              <span class="kpi-label">Aylıq gəlir</span>
+              <p class="kpi-value text-income" id="an-month-income">0,00 ₼</p>
+              <span class="kpi-meta" id="an-income-diff">Əvvəlki ayla müqayisə: —</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Aylıq xərc</span>
+              <p class="kpi-value text-expense" id="an-month-expense">0,00 ₼</p>
+              <span class="kpi-meta" id="an-expense-diff">Əvvəlki ayla müqayisə: —</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Xalis maliyyə nəticəsi</span>
+              <p class="kpi-value" id="an-month-net">0,00 ₼</p>
+              <span class="kpi-meta" id="an-savings-rate">Yığım faizi: 0%</span>
+            </article>
+            <article class="kpi-card">
+              <span class="kpi-label">Ən çox xərc edilən kateqoriya</span>
+              <p class="kpi-value kpi-value-text" id="an-top-category">—</p>
+              <span class="kpi-meta" id="an-top-category-amount">0,00 ₼</span>
+            </article>
+          </div>
+
+          <div class="analytics-charts-grid">
+            <article class="card card-chart">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Gəlir və Xərc Müqayisəsi</h3>
+                  <p class="card-subtitle">Son 6 ay üzrə dinamika</p>
+                </div>
+                <div class="chart-legend-inline">
+                  <span class="legend-dot legend-income">Gəlir</span>
+                  <span class="legend-dot legend-expense">Xərc</span>
+                </div>
+              </div>
+              <div class="chart-canvas-wrap">
+                <canvas id="analytics-bar-chart" aria-label="Aylıq gəlir və xərc müqayisə qrafiki" role="img"></canvas>
+                <div id="analytics-bar-tooltip" class="chart-tooltip hidden" aria-hidden="true"></div>
+              </div>
+            </article>
+
+            <article class="card card-chart">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title">Kateqoriyalara görə xərc bölgüsü</h3>
+                  <p class="card-subtitle" id="an-donut-subtitle">Seçilmiş ay üzrə paylanma</p>
+                </div>
+              </div>
+              <div class="donut-layout">
+                <div class="donut-canvas-wrap">
+                  <canvas id="analytics-donut-chart" aria-label="Kateqoriyalara görə xərc qrafiki" role="img"></canvas>
+                  <div class="donut-center-label">
+                    <span class="donut-center-caption">Cəmi xərc</span>
+                    <strong id="an-donut-total">0,00 ₼</strong>
+                  </div>
+                </div>
+                <div id="analytics-donut-legend" class="donut-legend"></div>
+              </div>
+            </article>
+          </div>
+
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">Əvvəlki aylarla müqayisə</h3>
+                <p class="card-subtitle">Son 6 ayın xalis nəticəsi və yığım göstəriciləri</p>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table" aria-label="Aylıq müqayisə cədvəli">
+                <thead>
+                  <tr>
+                    <th scope="col">Ay</th>
+                    <th scope="col" class="text-right">Gəlir</th>
+                    <th scope="col" class="text-right">Xərc</th>
+                    <th scope="col" class="text-right">Xalis nəticə</th>
+                    <th scope="col" class="text-right">Yığım faizi</th>
+                  </tr>
+                </thead>
+                <tbody id="analytics-comparison-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- ==================== VIEW: SETTINGS & THEME STUDIO ==================== -->
+        <section id="view-settings" class="view" aria-label="Tənzimləmələr və Theme Studio">
+          <!-- Profile Banner -->
+          <article class="card settings-profile-card">
+            <div class="settings-profile-left">
+              <div class="settings-avatar" aria-hidden="true">Z</div>
+              <div>
+                <h2 class="settings-profile-name">Zeynəb</h2>
+                <p class="settings-profile-meta">Şəxsi Maliyyə Hesabı · Aktiv valyuta: <strong id="settings-active-currency">AZN</strong></p>
+                <p class="settings-profile-stats" id="settings-record-stats">0 əməliyyat · 0 büdcə · 0 məqsəd</p>
+              </div>
+            </div>
+            <button type="button" id="settings-logout-btn" class="btn btn-danger-outline">
+              <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                <polyline points="16 17 21 12 16 7"/>
+                <line x1="21" y1="12" x2="9" y2="12"/>
+              </svg>
+              <span>Hesabdan çıx</span>
+            </button>
+          </article>
+
+          <!-- Theme Studio -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Theme Studio</h2>
+                <p class="card-subtitle">6 tam uyğunlaşdırılmış premium tema — seçiminiz avtomatik yadda saxlanılır</p>
+              </div>
+            </div>
+            <div id="theme-studio-grid" class="theme-studio-grid" role="radiogroup" aria-label="Tema seçimi"></div>
+          </article>
+
+          <!-- Preferences & Data Management -->
+          <div class="settings-two-col">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Görünüş və Valyuta</h2>
+                  <p class="card-subtitle">İnterfeys davranışı və valyuta formatı</p>
+                </div>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <label for="currency-select" class="setting-title">Valyuta formatı</label>
+                  <p class="setting-desc">Yalnız valyuta simvolu və görünüş formatı dəyişir (real məzənnə çevirməsi aparılmır).</p>
+                </div>
+                <select id="currency-select" class="form-select setting-control">
+                  <option value="AZN">AZN (₼)</option>
+                  <option value="USD">USD ($)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="TRY">TRY (₺)</option>
+                </select>
+              </div>
+
+              <div class="setting-row">
+                <div class="setting-info">
+                  <label for="animations-toggle" class="setting-title">İnterfeys animasiyaları</label>
+                  <p class="setting-desc">Səhifə keçidləri, qrafik çəkilişi və mikro-effektləri aktiv/deaktiv edin.</p>
+                </div>
+                <label class="switch" aria-label="Animasiyaları aktiv və ya deaktiv et">
+                  <input type="checkbox" id="animations-toggle" checked>
+                  <span class="switch-slider"></span>
+                </label>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Məlumatların idarə olunması</h2>
+                  <p class="card-subtitle">İxrac, bərpa və sıfırlama əməliyyatları</p>
+                </div>
+              </div>
+
+              <div class="data-actions-list">
+                <button type="button" id="settings-export-csv-btn" class="btn btn-secondary btn-block">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="7 10 12 15 17 10"/>
+                    <line x1="12" y1="15" x2="12" y2="3"/>
+                  </svg>
+                  <span>Bütün əməliyyatları CSV kimi ixrac et</span>
+                </button>
+
+                <button type="button" id="restore-demo-btn" class="btn btn-secondary btn-block">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polyline points="1 4 1 10 7 10"/>
+                    <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                  </svg>
+                  <span>Demo məlumatlarını bərpa et</span>
+                </button>
+
+                <button type="button" id="clear-all-data-btn" class="btn btn-danger btn-block">
+                  <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polyline points="3 6 5 6 21 6"/>
+                    <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                    <path d="M10 11v6M14 11v6"/>
+                  </svg>
+                  <span>Bütün məlumatları sil</span>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- About App -->
+          <article class="card about-card">
+            <h2 class="card-title">Tətbiq haqqında</h2>
+            <p class="about-text">
+              <strong>Zeynəb Finance — Ultra Premium Edition (v2.0)</strong> şəxsi gəlir, xərc, aylıq büdcə, yığım məqsədləri və maliyyə analitikasının tam oflayn idarə olunması üçün hazırlanıb. Bütün məlumatlar brauzerinizin <code>LocalStorage</code> yaddaşında saxlanılır, giriş sessiyası isə <code>sessionStorage</code> üzərindən idarə olunur.
+            </p>
+            <p class="about-note">
+              Qeyd: Bu tətbiq frontend prototipidir; giriş kodu brauzer daxilində yoxlanılır və server səviyyəli autentifikasiya əvəzi deyil.
+            </p>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="Mobil naviqasiya">
+      <button type="button" class="bottom-nav-item active" data-view="dashboard" aria-current="page">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+        </svg>
+        <span>İcmal</span>
+      </button>
+
+      <button type="button" class="bottom-nav-item" data-view="transactions">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <polyline points="17 1 21 5 17 9"/>
+          <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+          <polyline points="7 23 3 19 7 15"/>
+          <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+        </svg>
+        <span>Əməliyyatlar</span>
+      </button>
+
+      <button type="button" class="bottom-nav-item" data-view="budgets">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>
+          <path d="M22 12A10 10 0 0 0 12 2v10z"/>
+        </svg>
+        <span>Büdcələr</span>
+      </button>
+
+      <button type="button" class="bottom-nav-item" data-view="analytics">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="18" y1="20" x2="18" y2="10"/>
+          <line x1="12" y1="20" x2="12" y2="4"/>
+          <line x1="6" y1="20" x2="6" y2="14"/>
+        </svg>
+        <span>Analitika</span>
+      </button>
+
+      <button type="button" class="bottom-nav-item" data-view="settings">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+        <span>Profil</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- =========================================================
+       MODALS (Transaction, Budget, Goal, Add Funds, Confirm)
+       ========================================================= -->
+  <!-- Transaction Modal -->
+  <div id="tx-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="tx-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="tx-modal-title" class="modal-title">Yeni əməliyyat</h2>
+        <button type="button" class="icon-btn modal-close-btn" data-close-modal="tx-modal" aria-label="Pəncərəni bağla">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <form id="tx-form" class="modal-body" novalidate>
+        <input type="hidden" id="tx-id">
+
+        <div class="segmented-control" role="radiogroup" aria-label="Əməliyyat növü">
+          <button type="button" class="segment-btn active" data-tx-type="expense" aria-pressed="true">Xərc</button>
+          <button type="button" class="segment-btn" data-tx-type="income" aria-pressed="false">Gəlir</button>
+        </div>
+        <input type="hidden" id="tx-type" value="expense">
+
+        <div class="form-group">
+          <label for="tx-title" class="form-label">Əməliyyat adı</label>
+          <input type="text" id="tx-title" class="form-input" placeholder="Məs: Supermarket alış-verişi" maxlength="80" required>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="tx-amount" class="form-label">Məbləğ</label>
+            <input type="number" id="tx-amount" class="form-input" placeholder="0.00" step="0.01" min="0.01" required>
+          </div>
+          <div class="form-group">
+            <label for="tx-date" class="form-label">Tarix</label>
+            <input type="date" id="tx-date" class="form-input" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="tx-category" class="form-label">Kateqoriya</label>
+          <select id="tx-category" class="form-select" required></select>
+        </div>
+
+        <div class="form-group">
+          <label for="tx-note" class="form-label">Qeyd (istəyə bağlı)</label>
+          <textarea id="tx-note" class="form-textarea" rows="2" maxlength="200" placeholder="Əlavə məlumat..."></textarea>
+        </div>
+
+        <div id="tx-form-error" class="form-error hidden" role="alert"></div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="tx-modal">Ləğv et</button>
+          <button type="submit" class="btn btn-primary" id="tx-submit-btn">Yadda saxla</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Budget Modal -->
+  <div id="budget-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="budget-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="budget-modal-title" class="modal-title">Yeni büdcə limiti</h2>
+        <button type="button" class="icon-btn modal-close-btn" data-close-modal="budget-modal" aria-label="Pəncərəni bağla">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <form id="budget-form" class="modal-body" novalidate>
+        <input type="hidden" id="budget-id">
+
+        <div class="form-group">
+          <label for="budget-category" class="form-label">Xərc kateqoriyası</label>
+          <select id="budget-category" class="form-select" required></select>
+        </div>
+
+        <div class="form-group">
+          <label for="budget-limit" class="form-label">Aylıq limit</label>
+          <input type="number" id="budget-limit" class="form-input" placeholder="Məs: 400" step="0.01" min="1" required>
+        </div>
+
+        <div id="budget-form-error" class="form-error hidden" role="alert"></div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="budget-modal">Ləğv et</button>
+          <button type="submit" class="btn btn-primary" id="budget-submit-btn">Yadda saxla</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Goal Modal -->
+  <div id="goal-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="goal-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="goal-modal-title" class="modal-title">Yeni maliyyə məqsədi</h2>
+        <button type="button" class="icon-btn modal-close-btn" data-close-modal="goal-modal" aria-label="Pəncərəni bağla">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <form id="goal-form" class="modal-body" novalidate>
+        <input type="hidden" id="goal-id">
+
+        <div class="form-group">
+          <label for="goal-name" class="form-label">Məqsəd adı</label>
+          <input type="text" id="goal-name" class="form-input" placeholder="Məs: Yeni noutbuk" maxlength="80" required>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="goal-target" class="form-label">Hədəf məbləği</label>
+            <input type="number" id="goal-target" class="form-input" placeholder="0.00" step="0.01" min="1" required>
+          </div>
+          <div class="form-group">
+            <label for="goal-saved" class="form-label">Yığılmış məbləğ</label>
+            <input type="number" id="goal-saved" class="form-input" placeholder="0.00" step="0.01" min="0" value="0" required>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="goal-deadline" class="form-label">Hədəf tarixi</label>
+          <input type="date" id="goal-deadline" class="form-input" required>
+        </div>
+
+        <div id="goal-form-error" class="form-error hidden" role="alert"></div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="goal-modal">Ləğv et</button>
+          <button type="submit" class="btn btn-primary" id="goal-submit-btn">Yadda saxla</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Goal Deposit Modal -->
+  <div id="goal-fund-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="goal-fund-title">
+    <div class="modal-sheet modal-sheet-sm">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="goal-fund-title" class="modal-title">Məqsədə yığım əlavə et</h2>
+        <button type="button" class="icon-btn modal-close-btn" data-close-modal="goal-fund-modal" aria-label="Pəncərəni bağla">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <form id="goal-fund-form" class="modal-body" novalidate>
+        <input type="hidden" id="goal-fund-id">
+        <p id="goal-fund-subtitle" class="modal-desc"></p>
+        <div class="form-group">
+          <label for="goal-fund-amount" class="form-label">Əlavə ediləcək məbləğ</label>
+          <input type="number" id="goal-fund-amount" class="form-input" placeholder="Məs: 150" step="0.01" min="0.01" required>
+        </div>
+        <div id="goal-fund-error" class="form-error hidden" role="alert"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="goal-fund-modal">Ləğv et</button>
+          <button type="submit" class="btn btn-primary">Əlavə et</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <div id="confirm-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title">
+    <div class="modal-sheet modal-sheet-sm">
+      <div class="modal-handle" aria-hidden="true"></div>
+      <div class="modal-header">
+        <h2 id="confirm-modal-title" class="modal-title">Təsdiq tələb olunur</h2>
+        <button type="button" class="icon-btn modal-close-btn" data-close-modal="confirm-modal" aria-label="Pəncərəni bağla">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-modal-message" class="modal-desc"></p>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal="confirm-modal">Ləğv et</button>
+          <button type="button" class="btn btn-danger" id="confirm-modal-action">Təsdiqlə</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
